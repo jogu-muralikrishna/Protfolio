@@ -1,0 +1,118 @@
+{
+  "hero": {
+    "name": "Jogu Muralikrishna",
+    "alternateName": "Murali Krishna Jogu",
+    "degreeBranch": "B.Tech in Computer Science and Engineering (AI & ML)",
+    "intro": "I am a passionate B.Tech student interested in Artificial Intelligence, Machine Learning, and Software Development. I enjoy learning new technologies, solving problems, and building real-world projects.",
+    "careerInterests": [
+      "AI/ML Engineering",
+      "Software Engineering",
+      "Full-Stack Development"
+    ],
+    "resumeUrl": "/resume.pdf",
+    "avatarUrl": ""
+  },
+  "about": {
+    "paragraphs": [
+      "I am currently pursuing B.Tech in CSE (AI & ML) at the Institute of Aeronautical Engineering, Hyderabad. I am passionate about coding, exploring emerging technologies, and developing practical solutions to real-world problems.",
+      "I am continuously improving my programming, web development, and AI/ML skills while working on projects that help me gain practical experience."
+    ]
+  },
+  "education": {
+    "college": "Institute of Aeronautical Engineering (IARE), Hyderabad",
+    "degree": "B.Tech",
+    "branch": "Computer Science and Engineering (AI & ML)",
+    "duration": "2025–2029",
+    "cgpa": "8.52"
+  },
+  "skills": [
+    {
+      "id": "programming-languages",
+      "category": "Programming Languages",
+      "items": ["Python", "Java"]
+    },
+    {
+      "id": "web-development",
+      "category": "Web Development",
+      "items": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "id": "ai-ml",
+      "category": "AI & Machine Learning",
+      "items": [
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn",
+        "Scikit-learn",
+        "Machine Learning fundamentals"
+      ]
+    },
+    {
+      "id": "databases",
+      "category": "Databases",
+      "items": ["PostgreSQL"]
+    },
+    {
+      "id": "developer-tools",
+      "category": "Developer Tools",
+      "items": ["Git", "GitHub", "VS Code"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "lifesaver-care",
+      "name": "LifeSaver-Care",
+      "description": "A project focused on connecting blood and organ donors with people in need. It also aims to support emergency blood requests, hospitals, and ambulance services.",
+      "technologies": [],
+      "githubUrl": "https://github.com/jogu-muralikrishna/Life-Saver",
+      "liveUrl": "https://life-saver-cyan.vercel.app",
+      "imageUrl": ""
+    }
+  ],
+  "certifications": [
+    {
+      "id": "be10x",
+      "title": "Be10x Certification",
+      "issuer": "Be10x",
+      "year": "",
+      "credentialUrl": "",
+      "certificateFileUrl": "",
+      "certificateFileName": ""
+    },
+    {
+      "id": "sololearn",
+      "title": "SoloLearn Certification",
+      "issuer": "SoloLearn",
+      "year": "",
+      "credentialUrl": "",
+      "certificateFileUrl": "",
+      "certificateFileName": ""
+    },
+    {
+      "id": "guvi-hcl",
+      "title": "GUVI HCL (Participation)",
+      "issuer": "GUVI HCL",
+      "year": "",
+      "credentialUrl": "",
+      "certificateFileUrl": "",
+      "certificateFileName": ""
+    }
+  ],
+  "achievements": [],
+  "contact": {
+    "email": "muralikrishnajogu@gmail.com",
+    "github": "https://github.com/jogu-muralikrishna",
+    "linkedin": "https://www.linkedin.com/in/muralikrishna-jogu-b5a044394/",
+    "leetcode": "https://leetcode.com/u/jogu-muralikrishna/",
+    "other": []
+  },
+  "theme": {
+    "background": "#141416",
+    "surface": "#1b1b1e",
+    "textPrimary": "#ffffff",
+    "textSecondary": "#a1a1aa",
+    "accent": "#00ffff",
+    "border": "#27272a"
+  }
+}

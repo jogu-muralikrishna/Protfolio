@@ -1,146 +1,105 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X, Terminal, Sparkles } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { ArrowRight, Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { usePortfolio } from '../context/PortfolioContext'
 
-const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Education', href: '#education' },
-  { name: 'Services', href: '#services' },
-  { name: 'Contact', href: '#contact' },
-];
+export function Navbar() {
+  const { data } = usePortfolio()
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-export const Navbar: React.FC = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      const sections = ['hero', 'about', 'skills', 'projects', 'education', 'services', 'contact'];
-      const scrollPos = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const navItems = [
+    { label: 'About', href: '#about', show: data.about.paragraphs.length > 0 },
+    { label: 'Education', href: '#education', show: Boolean(data.education.college) },
+    { label: 'Skills', href: '#skills', show: data.skills.some((s) => s.items.length > 0) },
+    { label: 'Projects', href: '#projects', show: data.projects.length > 0 },
+    {
+      label: 'Certifications',
+      href: '#certifications',
+      show: data.certifications.length > 0,
+    },
+    {
+      label: 'Achievements',
+      href: '#achievements',
+      show: data.achievements.length > 0,
+    },
+  ].filter((item) => item.show)
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#080d26]/80 backdrop-blur-md border-b border-white/10 shadow-xl py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#hero"
-            className="flex items-center gap-2 text-white font-bold text-lg tracking-tight group"
+    <header className="fixed left-0 top-0 z-40 w-full px-4 pt-5">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#141416]/70 px-5 py-2.5 shadow-2xl backdrop-blur-xl sm:px-6"
+      >
+        <a
+          href="#top"
+          className="text-sm font-semibold tracking-tight text-white/95 transition-opacity hover:opacity-80 sm:text-base"
+        >
+          {data.hero.name}
+        </a>
+
+        <div className="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-xs font-medium text-white/60 transition-colors hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {data.contact.email && (
+            <a
+              href="#contact"
+              className="group hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md transition-all hover:bg-white/10 hover:text-white sm:inline-flex"
+            >
+              Contact
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          )}
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full border border-white/10 p-2 text-white/80 md:hidden"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
           >
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10 group-hover:border-cyan-500/50 transition-all duration-300">
-              <Terminal className="w-5 h-5 text-cyan-400" />
-            </div>
-            <span className="font-mono text-slate-100">
-              Jogu <span className="text-cyan-400">Murali</span>
-            </span>
-          </a>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 backdrop-blur-md">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace('#', '');
-              const isActive = activeSection === sectionId;
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'bg-blue-600/30 text-cyan-300 border border-cyan-500/40 shadow-glow-cyan'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Contact / AI Quick Action Button */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 hover:opacity-95 shadow-lg shadow-blue-600/30 transition-all duration-200 hover:scale-105"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-300" />
-              Get in Touch
-            </a>
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white focus:outline-none"
-              aria-label="Toggle mobile menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Dropdown Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-2 mx-4 p-4 rounded-2xl bg-[#0a1128]/95 border border-white/15 backdrop-blur-xl shadow-2xl space-y-2">
-          {navItems.map((item) => {
-            const sectionId = item.href.replace('#', '');
-            const isActive = activeSection === sectionId;
-            return (
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="mx-auto mt-2 max-w-5xl rounded-2xl border border-white/10 bg-[#141416]/95 p-4 backdrop-blur-xl md:hidden"
+        >
+          <div className="flex flex-col gap-2">
+            {navItems.map((item) => (
               <a
-                key={item.name}
+                key={item.href}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-all ${
-                  isActive
-                    ? 'bg-blue-600/30 text-cyan-300 border border-cyan-500/40'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                }`}
+                className="rounded-lg px-3 py-1.5 text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white"
+                onClick={() => setMobileOpen(false)}
               >
-                {item.name}
+                {item.label}
               </a>
-            );
-          })}
-          <div className="pt-2 border-t border-white/10">
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 shadow-lg shadow-blue-600/30"
-            >
-              <Sparkles className="w-4 h-4 text-cyan-300" />
-              Get in Touch
-            </a>
+            ))}
+            {data.contact.email && (
+              <a
+                href="#contact"
+                className="rounded-lg px-3 py-1.5 text-sm font-medium"
+                style={{ color: 'var(--accent-color)' }}
+                onClick={() => setMobileOpen(false)}
+              >
+                Contact
+              </a>
+            )}
           </div>
-        </div>
+        </nav>
       )}
     </header>
-  );
-};
+  )
+}
